@@ -1,0 +1,20 @@
+{
+  "name": "ilim-bahcesi",
+  "version": "1.0.0",
+  "private": true,
+  "description": "İlim Bahçesi: Esmaül Hüsna, dini bilgi yarışması ve çocuk köşesi",
+  "scripts": {
+    "ikonlar": "capacitor-assets generate --iconBackgroundColor \"#0e1b36\" --iconBackgroundColorDark \"#0e1b36\" --splashBackgroundColor \"#0e1b36\" --splashBackgroundColorDark \"#0e1b36\"",
+    "yerel-ayar": "node scripts/native-setup.js",
+    "esitle": "cap sync"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.5.0",
+    "@capacitor/core": "^8.5.0",
+    "@capacitor/ios": "^8.5.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^8.5.0"
+  }
+}

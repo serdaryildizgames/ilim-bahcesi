@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>İlim Bahçesi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Marcellus&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--night:#0e1b36;--night2:#16284d;--tile:#1f3766;--tq:#1aa39a;--tq2:#5fd3c6;--gold:#e0ac48;--gold2:#f6d58e;--cream:#f7f0e1;--muted:#9fb0cf;--bad:#e06c5a;
+--ar:"Amiri","Geeza Pro","Noto Naskh Arabic","Damascus",serif;--disp:"Marcellus","Georgia",serif;--body:"Nunito","Segoe UI",system-ui,sans-serif;
+--safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--night);color:var(--cream);font-family:var(--body);overscroll-behavior:none;-webkit-user-select:none;user-select:none}
+body{background-color:var(--night);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23284577' stroke-width='1.2' opacity='.55'%3E%3Cpath d='M32 6l7 12 13-1-6 12 9 9-12 3 1 13-12-6-9 9-3-12-13 1 6-12-9-9 12-3-1-13 12 6z'/%3E%3Ccircle cx='32' cy='32' r='6'/%3E%3C/g%3E%3C/svg%3E")}
+.app{max-width:520px;margin:0 auto;min-height:100%;padding:calc(var(--safe-t) + 14px) 16px calc(var(--safe-b) + 18px);display:flex;flex-direction:column;gap:14px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{font-family:var(--disp);font-size:26px;letter-spacing:.5px;color:var(--gold2)}
+.brand small{display:block;font-family:var(--body);font-size:11px;letter-spacing:2px;color:var(--muted);text-transform:uppercase}
+.nur{display:flex;align-items:center;gap:6px;background:rgba(224,172,72,.14);border:1px solid rgba(224,172,72,.45);border-radius:999px;padding:6px 12px;font-weight:800;color:var(--gold2);font-variant-numeric:tabular-nums}
+.nur svg{width:18px;height:18px}
+.back{background:none;border:0;color:var(--muted);font:700 15px var(--body);padding:6px 0;cursor:pointer;display:flex;align-items:center;gap:6px}
+.card{background:linear-gradient(180deg,var(--night2),#12234a);border:1px solid #2a4579;border-radius:18px;padding:16px}
+.daily{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;position:relative;overflow:hidden}
+.daily .lbl{font-size:11px;letter-spacing:2px;color:var(--tq2);text-transform:uppercase;font-weight:800}
+.daily .ar{font-family:var(--ar);font-size:44px;line-height:1.5;color:var(--gold2)}
+.daily .tr{font-family:var(--disp);font-size:22px}
+.daily .mn{color:var(--muted);font-size:15px;max-width:34ch}
+.doors{display:grid;gap:12px}
+.door{display:grid;grid-template-columns:64px 1fr auto;align-items:center;gap:14px;text-align:left;width:100%;border:0;cursor:pointer;color:var(--cream);font-family:var(--body);background:linear-gradient(180deg,#1a3060,#142650);border:1px solid #2d4a82;border-radius:18px;padding:14px}
+.door:active{transform:scale(.985)}
+.arch{width:64px;height:76px;border-radius:32px 32px 10px 10px;display:grid;place-items:center;font-size:30px;background:radial-gradient(circle at 50% 35%,rgba(255,255,255,.18),transparent 60%),var(--c,#1aa39a);box-shadow:inset 0 -6px 0 rgba(0,0,0,.18),0 0 0 3px rgba(224,172,72,.55)}
+.door h3{margin:0 0 3px;font-family:var(--disp);font-size:20px;font-weight:400}
+.door p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.35}
+.bar{height:6px;background:#0c1730;border-radius:9px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--tq),var(--tq2));border-radius:9px}
+.chev{color:var(--gold);font-size:24px}
+h2.ttl{font-family:var(--disp);font-weight:400;font-size:26px;margin:2px 0 0;color:var(--gold2)}
+.sub{color:var(--muted);margin:0;font-size:14px}
+.lvls{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.lvl{aspect-ratio:1;border-radius:16px;border:1px solid #2d4a82;background:#152a55;color:var(--cream);font:800 20px var(--body);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer}
+.lvl small{font-size:11px;letter-spacing:1px;color:var(--gold)}
+.lvl.lock{opacity:.4;cursor:default}.lvl.done{background:linear-gradient(180deg,#167d77,#0f5e5a);border-color:var(--tq2)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:1;align-content:start}
+.col{display:flex;flex-direction:column;gap:10px}
+.t{min-height:74px;border-radius:14px;border:1.5px solid #2d4a82;background:#152a55;color:var(--cream);font-family:var(--body);padding:8px 10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transition:transform .15s,opacity .35s,background .2s,border-color .2s}
+.t .ar{font-family:var(--ar);font-size:24px;line-height:1.3;color:var(--gold2)}
+.t .tr{font-size:13px;font-weight:800;color:var(--cream)}
+.t.mean{font-size:13.5px;line-height:1.3;font-weight:700}
+.t.sel{border-color:var(--gold);background:#22396c;transform:translateY(-2px);box-shadow:0 0 0 3px rgba(224,172,72,.3)}
+.t.ok{border-color:var(--tq2);background:#145f5b;opacity:.22;pointer-events:none}
+.t.okshow{border-color:var(--tq2);background:#145f5b}
+.t.bad{animation:shake .35s;border-color:var(--bad)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.hud{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-weight:700;font-size:14px}
+.hearts{color:var(--gold2);letter-spacing:2px}
+.over{position:fixed;inset:0;background:rgba(6,12,28,.78);display:flex;align-items:flex-end;justify-content:center;z-index:20;padding:0 12px calc(var(--safe-b) + 12px)}
+.over[hidden]{display:none}
+.sheet{width:100%;max-width:520px;max-height:86vh;overflow:auto;background:linear-gradient(180deg,#1b3263,#132551);border:1px solid #3a5a96;border-radius:22px;padding:20px 16px;display:flex;flex-direction:column;gap:12px;animation:up .3s ease-out}
+@keyframes up{from{transform:translateY(30px);opacity:0}}
+.sheet h3{margin:0;text-align:center;font-family:var(--disp);font-weight:400;font-size:26px;color:var(--gold2)}
+.stars{text-align:center;font-size:34px;letter-spacing:6px;color:var(--gold)}
+.stars .off{color:#33507f}
+.learn{display:flex;flex-direction:column;gap:8px}
+.learn div{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center;background:rgba(255,255,255,.04);border-radius:12px;padding:8px 12px}
+.learn .ar{font-family:var(--ar);font-size:24px;color:var(--gold2);grid-row:span 2}
+.learn b{font-size:14px}.learn span{font-size:13px;color:var(--muted)}
+.btn{border:0;border-radius:14px;padding:14px;font:800 16px var(--body);cursor:pointer;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#3a2706;box-shadow:0 3px 0 #9b6f1c}
+.btn.ghost{background:transparent;color:var(--cream);border:1px solid #3a5a96;box-shadow:none}
+.row{display:flex;gap:10px}.row .btn{flex:1}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cat{border:1px solid #2d4a82;border-radius:18px;background:#152a55;color:var(--cream);padding:16px 12px;font-family:var(--body);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.cat .ic{font-size:34px}.cat b{font-size:15px}.cat small{color:var(--muted);font-size:12px}
+.q{font-family:var(--disp);font-size:22px;line-height:1.35;text-align:center;margin:6px 4px 4px;min-height:3em;display:flex;align-items:center;justify-content:center}
+.opts{display:grid;gap:10px}
+.opt{border:1.5px solid #2d4a82;border-radius:14px;background:#152a55;color:var(--cream);font:700 16px var(--body);padding:15px;cursor:pointer;text-align:left}
+.opt.right{background:#145f5b;border-color:var(--tq2)}.opt.wrong{background:#5a2420;border-color:var(--bad)}
+.prog{display:flex;gap:4px}.prog i{flex:1;height:5px;border-radius:5px;background:#24406f}.prog i.on{background:var(--tq2)}.prog i.x{background:var(--bad)}
+.kid{display:flex;flex-direction:column;gap:10px}
+.steps{display:flex;flex-direction:column;gap:8px;min-height:40px}
+.step{display:flex;align-items:center;gap:12px;background:#145f5b;border:1.5px solid var(--tq2);border-radius:14px;padding:10px 12px;font-weight:700;font-size:15px;animation:up .25s}
+.step .n{width:26px;height:26px;border-radius:50%;background:var(--gold);color:#3a2706;display:grid;place-items:center;font-weight:800;font-size:14px;flex:none}
+.pool{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kc{border:1.5px solid #2d4a82;border-radius:16px;background:#152a55;color:var(--cream);padding:12px 10px;font:700 14px var(--body);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;line-height:1.3}
+.kc .e{font-size:34px}
+.kc.bad{animation:shake .35s;border-color:var(--bad)}
+.hint{color:var(--tq2);font-weight:700;text-align:center;min-height:1.4em;margin:0}
+.toast{position:fixed;left:50%;top:calc(var(--safe-t) + 16px);transform:translateX(-50%);background:var(--gold);color:#3a2706;font-weight:800;padding:8px 16px;border-radius:999px;z-index:30;animation:up .25s}
+.note{font-size:11.5px;color:#7186ad;text-align:center;margin:4px 0 0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<div class="over" id="over" hidden><div class="sheet" id="sheet"></div></div>
+<script src="esma.js"></script>
+<script src="quiz.js"></script>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),app=$("#app"),over=$("#over"),sheet=$("#sheet");
+const PER=6,LV=Math.ceil(ESMA.length/PER);
+let P={nur:0,esma:{},quiz:{},kid:{}};try{Object.assign(P,JSON.parse(localStorage.getItem("ilim-v1"))||{})}catch(e){}
+if(typeof P.kid!=="object"||!P.kid)P.kid=P.kid?{abdest:P.kid}:{};
+const save=()=>{try{localStorage.setItem("ilim-v1",JSON.stringify(P))}catch(e){}};
+const STAR='<svg viewBox="0 0 24 24"><path fill="#e0ac48" d="M12 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 15l-5.4 3 1.2-6-4.5-4.2 6.1-.7z"/></svg>';
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let AC=null;const tone=(f,d=.12,type="sine",v=.12)=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}};
+const good=()=>{tone(660,.12,"triangle");setTimeout(()=>tone(880,.16,"triangle"),90)},bad=()=>tone(180,.18,"sine",.1);
+const addNur=n=>{P.nur+=n;save()};
+const toast=t=>{const d=document.createElement("div");d.className="toast";d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),1400)};
+const top=(title,back)=>`<div class="top">${back?`<button class="back" data-back>‹ Geri</button>`:`<div class="brand">İlim Bahçesi<small>Öğren · Oyna · Nurlan</small></div>`}<div class="nur">${STAR}<span>${P.nur}</span></div></div>${title?`<div><h2 class="ttl">${title}</h2></div>`:""}`;
+const bindBack=fn=>app.querySelectorAll("[data-back]").forEach(b=>b.onclick=fn);
+const closeSheet=()=>{over.hidden=true};
+over.onclick=e=>{if(e.target===over)closeSheet()};
+
+// ---------- Ana ekran ----------
+function home(){
+  const d=new Date(),dayN=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5),g=ESMA[dayN%ESMA.length];
+  const eDone=Object.keys(P.esma).length,qDone=Object.values(P.quiz).reduce((a,b)=>a+b,0);
+  app.innerHTML=top()+`
+  <div class="card daily"><span class="lbl">Günün İsmi</span><div class="ar" dir="rtl" lang="ar">${g[0]}</div><div class="tr">${esc(g[1])}</div><div class="mn">${esc(g[2])}</div></div>
+  <div class="doors">
+    <button class="door" data-go="esma"><span class="arch" style="--c:#1aa39a">🌙</span><span><h3>Esmaül Hüsna</h3><p>Allah'ın 99 güzel ismini anlamlarıyla eşleştir.</p><div class="bar"><i style="width:${eDone/LV*100}%"></i></div></span><span class="chev">›</span></button>
+    <button class="door" data-go="quiz"><span class="arch" style="--c:#2f6fe0">📖</span><span><h3>Bilgi Yarışması</h3><p>Peygamberler, sureler, ibadetler ve İslam tarihi.</p><div class="bar"><i style="width:${Math.min(100,qDone/32*100)}%"></i></div></span><span class="chev">›</span></button>
+    <button class="door" data-go="kid"><span class="arch" style="--c:#d9784a">🧒</span><span><h3>Çocuk Köşesi</h3><p>Abdest, namaz, İslam'ın ve imanın şartları.</p><div class="bar"><i style="width:${Object.keys(P.kid).length/4*100}%"></i></div></span><span class="chev">›</span></button>
+  </div>
+  <p class="note">Deneme sürümü · İçerikler yayından önce bir din görevlisine kontrol ettirilecek.</p>`;
+  app.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>({esma:esmaLevels,quiz:quizCats,kid:kidHome})[b.dataset.go]());
+}
+
+// ---------- Esmaül Hüsna ----------
+function esmaLevels(){
+  let h="";for(let i=0;i<LV;i++){const st=P.esma[i],open=i===0||P.esma[i-1]!=null;
+    h+=`<button class="lvl ${st!=null?"done":""} ${open?"":"lock"}" data-l="${i}" ${open?"":"disabled"}>${open?i+1:"🔒"}<small>${st!=null?"★".repeat(st)+"☆".repeat(3-st):`${i*PER+1}–${Math.min(ESMA.length,(i+1)*PER)}`}</small></button>`}
+  app.innerHTML=top("Esmaül Hüsna",1)+`<p class="sub">Her bölümde ${PER} isim var. İsmi seç, sonra anlamını seç.</p><div class="lvls">${h}</div>`;
+  bindBack(home);app.querySelectorAll(".lvl:not(.lock)").forEach(b=>b.onclick=()=>esmaPlay(+b.dataset.l));
+}
+function esmaPlay(L){
+  const set=ESMA.slice(L*PER,(L+1)*PER).map((e,i)=>({i:L*PER+i,ar:e[0],tr:e[1],mn:e[2]}));
+  let sel=null,miss=0,left=set.length;
+  app.innerHTML=top(`Bölüm ${L+1}`,1)+`<div class="hud"><span>Eşleştir: <b id="left">${left}</b> kaldı</span><span class="hearts" id="hearts">★★★</span></div>
+   <div class="cols"><div class="col">${shuffle(set).map(e=>`<button class="t name" data-k="${e.i}"><span class="ar" dir="rtl" lang="ar">${e.ar}</span><span class="tr">${esc(e.tr)}</span></button>`).join("")}</div>
+   <div class="col">${shuffle(set).map(e=>`<button class="t mean" data-k="${e.i}">${esc(e.mn)}</button>`).join("")}</div></div>`;
+  bindBack(esmaLevels);
+  const hearts=()=>{const s=Math.max(1,3-Math.floor(miss/2));$("#hearts").textContent="★".repeat(s)+"☆".repeat(3-s);return s};
+  app.querySelectorAll(".t").forEach(t=>t.onclick=()=>{
+    if(!sel){sel=t;t.classList.add("sel");return}
+    if(sel===t){t.classList.remove("sel");sel=null;return}
+    if(sel.classList.contains("name")===t.classList.contains("name")){sel.classList.remove("sel");sel=t;t.classList.add("sel");return}
+    const a=sel,b=t;a.classList.remove("sel");sel=null;
+    if(a.dataset.k===b.dataset.k){good();[a,b].forEach(x=>{x.classList.add("okshow");setTimeout(()=>x.classList.add("ok"),380)});left--;$("#left").textContent=left;
+      if(!left)setTimeout(()=>esmaDone(L,set,hearts()),600)}
+    else{bad();miss++;hearts();[a,b].forEach(x=>{x.classList.add("bad");setTimeout(()=>x.classList.remove("bad"),400)})}
+  });
+}
+function esmaDone(L,set,st){
+  const prev=P.esma[L]??0;P.esma[L]=Math.max(prev,st);const gain=st*5+(prev?0:10);addNur(gain);
+  sheet.innerHTML=`<h3>Mâşallah!</h3><div class="stars">${"★".repeat(st)}<span class="off">${"★".repeat(3-st)}</span></div>
+  <p class="sub" style="text-align:center">+${gain} nur yıldızı · Bu bölümde öğrendiğin isimler:</p>
+  <div class="learn">${set.map(e=>`<div><span class="ar" dir="rtl" lang="ar">${e.ar}</span><b>${esc(e.tr)}</b><span>${esc(e.mn)}</span></div>`).join("")}</div>
+  <div class="row"><button class="btn ghost" id="b1">Bölümler</button>${L+1<LV?`<button class="btn" id="b2">Sonraki bölüm</button>`:""}</div>`;
+  over.hidden=false;$("#b1").onclick=()=>{closeSheet();esmaLevels()};const b2=$("#b2");if(b2)b2.onclick=()=>{closeSheet();esmaPlay(L+1)};
+}
+
+// ---------- Bilgi Yarışması ----------
+function quizCats(){
+  app.innerHTML=top("Bilgi Yarışması",1)+`<p class="sub">Bir konu seç. Her turda 8 soru.</p><div class="cats">${Object.entries(QUIZ).map(([k,c])=>`<button class="cat" data-c="${k}"><span class="ic">${c.ikon}</span><b>${esc(c.ad)}</b><small>En iyi: ${P.quiz[k]||0}/8</small></button>`).join("")}</div>`;
+  bindBack(home);app.querySelectorAll(".cat").forEach(b=>b.onclick=()=>quizPlay(b.dataset.c));
+}
+function quizPlay(k){
+  const c=QUIZ[k],qs=shuffle(c.s).slice(0,8);let n=0,score=0;const res=[];
+  const show=()=>{const q=qs[n];const opts=shuffle(q.slice(1));
+    app.innerHTML=top(c.ad,1)+`<div class="prog">${qs.map((_,i)=>`<i class="${i<n?(res[i]?"on":"x"):""}"></i>`).join("")}</div>
+    <div class="q">${esc(q[0])}</div><div class="opts">${opts.map(o=>`<button class="opt">${esc(o)}</button>`).join("")}</div>`;
+    bindBack(quizCats);
+    app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+      const ok=b.textContent===q[1];res.push(ok);if(ok){score++;good()}else bad();
+      app.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(x.textContent===q[1])x.classList.add("right");else if(x===b)x.classList.add("wrong")});
+      setTimeout(()=>{n++;n<qs.length?show():done()},ok?700:1300)})};
+  const done=()=>{const prev=P.quiz[k]||0;P.quiz[k]=Math.max(prev,score);const gain=score*2;addNur(gain);
+    sheet.innerHTML=`<h3>${score>=7?"Mâşallah!":score>=4?"Güzel!":"Bir daha dene!"}</h3><div class="stars" style="font-size:40px">${score}/8</div><p class="sub" style="text-align:center">+${gain} nur yıldızı</p>
+    <div class="row"><button class="btn ghost" id="b1">Konular</button><button class="btn" id="b2">Tekrar oyna</button></div>`;
+    over.hidden=false;$("#b1").onclick=()=>{closeSheet();quizCats()};$("#b2").onclick=()=>{closeSheet();quizPlay(k)}};
+  show();
+}
+
+// ---------- Çocuk Köşesi ----------
+function kidHome(){
+  app.innerHTML=top("Çocuk Köşesi",1)+`<p class="sub">Bir oyun seç. Kartları doğru sırayla bul!</p><div class="cats">${Object.entries(KIDS).map(([k,g])=>`<button class="cat" data-k="${k}"><span class="ic">${g.ikon}</span><b>${esc(g.ad)}</b><small>${P.kid[k]?"✓ "+P.kid[k]+" kez tamamlandı":g.s.length+" adım"}</small></button>`).join("")}</div>`;
+  bindBack(home);app.querySelectorAll(".cat").forEach(b=>b.onclick=()=>kidPlay(b.dataset.k));
+}
+function kidPlay(k){
+  const G=KIDS[k];
+  app.innerHTML=top(G.ad,1)+`<p class="sub">${esc(G.soru)}</p>
+   <div class="kid"><div class="steps" id="steps"></div><p class="hint" id="hint"></p><div class="pool" id="pool"></div></div>`;
+  bindBack(kidHome);
+  let next=0;const steps=$("#steps"),pool=$("#pool"),hint=$("#hint");
+  pool.innerHTML=shuffle(G.s.map((a,i)=>({a,i}))).map(o=>`<button class="kc" data-i="${o.i}"><span class="e">${o.a[0]}</span>${esc(o.a[1])}</button>`).join("");
+  pool.querySelectorAll(".kc").forEach(b=>b.onclick=()=>{
+    if(+b.dataset.i===next){good();const a=G.s[next];const s=document.createElement("div");s.className="step";s.innerHTML=`<span class="n">${next+1}</span><span>${a[0]} ${esc(a[1])}</span>`;steps.append(s);b.remove();next++;hint.textContent="";
+      if(next===G.s.length){P.kid[k]=(P.kid[k]||0)+1;addNur(15);setTimeout(()=>{sheet.innerHTML=`<h3>Aferin sana! 🌟</h3><p class="sub" style="text-align:center">${esc(G.ad)}: bütün adımları sırayla buldun.<br>+15 nur yıldızı</p><div class="row"><button class="btn ghost" id="b1">Oyunlar</button><button class="btn" id="b2">Tekrar oyna</button></div>`;over.hidden=false;$("#b1").onclick=()=>{closeSheet();kidHome()};$("#b2").onclick=()=>{closeSheet();kidPlay(k)}},500)}}
+    else{bad();b.classList.add("bad");setTimeout(()=>b.classList.remove("bad"),400);hint.textContent=next===0?G.ipucu:"Biraz daha düşün, sırada başka bir adım var."}
+  });
+}
+home();
+})();
+</script>
+</body>
+</html>
