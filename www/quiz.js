@@ -151,7 +151,7 @@ ibadet:{ad:"İbadetler",ikon:"🤲",s:[
 ["Hac ibadetini yerine getiren kişiye ne denir?","Hacı","Hafız","İmam","Müezzin"],
 ["Allah'ı anmaya ne denir?","Zikir","Gıybet","İsraf","Kibir"],
 ["Allah'a yalvarıp istekte bulunmaya ne denir?","Dua","Tavaf","Hutbe","Kurban"],
-["Cuma namazından önce okunan konuşmaya ne denir?","Hutbe","Vaaz","Ezan","Kamet"],
+["Cuma namazında imamın minberde okuduğu konuşmaya ne denir?","Hutbe","Mevlit","Ezan","Kamet"],
 ["Kurbanı kimler keser?","Durumu yeterli olan Müslümanlar","Sadece hacılar","Sadece imamlar","Sadece çocuklar"]]},
 tarih:{ad:"İslam Tarihi",ikon:"🌙",s:[
 ["Peygamberimiz hangi şehirde doğmuştur?","Mekke","Medine","Taif","Kudüs"],
@@ -172,7 +172,7 @@ tarih:{ad:"İslam Tarihi",ikon:"🌙",s:[
 ["Medine'nin etrafına hendek kazılarak yapılan savunma hangisidir?","Hendek Savaşı","Bedir Savaşı","Uhud Savaşı","Hayber"],
 ["Hendek kazılmasını öneren sahabi kimdir?","Selman-ı Fârisî","Bilal-i Habeşî","Ammar bin Yâsir","Zeyd bin Sâbit"],
 ["Mekke miladi hangi yılda fethedildi?","630","622","610","632"],
-["İslam'da ilk ezanı okuyan sahabi kimdir?","Bilal-i Habeşî","Hz. Ömer","Hz. Ali","Abdullah bin Zeyd"],
+["İslam'da ilk ezanı okuyan sahabi kimdir?","Bilal-i Habeşî","Hz. Ömer","Hz. Ali","Hz. Ebubekir"],
 ["Peygamberimizin Mescid-i Aksa'ya götürülüp oradan göklere yükselmesine ne denir?","İsra ve Miraç","Hicret","Fetih","Biat"],
 ["Miraç'ta Müslümanlara farz kılınan ibadet hangisidir?","Beş vakit namaz","Oruç","Hac","Zekât"],
 ["Hicret miladi hangi yılda gerçekleşti?","622","571","610","632"],
