@@ -66,7 +66,7 @@ function setKey(x, key, valueXml) {
 }
 patch("ios/App/App/Info.plist", x => {
   x = setKey(x, "ITSAppUsesNonExemptEncryption", "<false/>");
-  x = setKey(x, "CFBundleLocalizations", "<array>\n\t\t<string>tr</string>\n\t</array>");
+  x = setKey(x, "CFBundleLocalizations", "<array>\n\t\t<string>tr</string>\n\t\t<string>en</string>\n\t</array>");
   x = setKey(x, "UIRequiresFullScreen", "<true/>");
   x = setKey(x, "UISupportedInterfaceOrientations", "<array>\n\t\t<string>UIInterfaceOrientationPortrait</string>\n\t</array>");
   x = setKey(x, "UISupportedInterfaceOrientations~ipad", "<array>\n\t\t<string>UIInterfaceOrientationPortrait</string>\n\t</array>");
