@@ -22,6 +22,7 @@ workflows:
       - name: iOS projesini olustur
         script: |
           set -e
+          python3 scripts/fonts.py
           npx cap add ios
           npx capacitor-assets generate --ios --iconBackgroundColor '#0e1b36' --iconBackgroundColorDark '#0e1b36' --splashBackgroundColor '#0e1b36' --splashBackgroundColorDark '#0e1b36'
           node scripts/native-setup.js
@@ -76,6 +77,7 @@ workflows:
       - name: Android projesini olustur
         script: |
           set -e
+          python3 scripts/fonts.py
           npx cap add android
           npx capacitor-assets generate --android --iconBackgroundColor '#0e1b36' --iconBackgroundColorDark '#0e1b36' --splashBackgroundColor '#0e1b36' --splashBackgroundColorDark '#0e1b36'
           node scripts/native-setup.js
