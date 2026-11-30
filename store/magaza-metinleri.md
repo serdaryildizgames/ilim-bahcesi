@@ -26,6 +26,8 @@ Peygamberler, Kur'an ve sureler, ibadetler ve İslam tarihi konularında 200 sor
 • Türkçe ve İngilizce
 • Hesap açmak gerekmez, hiçbir kişisel veri toplanmaz
 
+İçerikler bir din görevlisi tarafından kontrol edilmiştir.
+
 ## English (en-US)
 **App name (30):** Ilim Garden: 99 Names of Allah
 **Short description (80):** Learn the 99 Names of Allah, play an Islamic quiz, teach kids wudu and prayer.
@@ -51,3 +53,5 @@ Children learn by putting cards in the right order:
 • Works offline
 • English and Turkish
 • No account needed, no personal data collected
+
+All content has been reviewed by a religious scholar.

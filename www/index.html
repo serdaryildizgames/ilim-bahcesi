@@ -143,7 +143,7 @@ function home(){
     <button class="door" data-go="quiz"><span class="arch" style="--c:#2f6fe0">📖</span><span><h3>${T().quiz}</h3><p>${T().quizD}</p><div class="bar"><i style="width:${Math.min(100,qDone/32*100)}%"></i></div></span><span class="chev">›</span></button>
     <button class="door" data-go="kid"><span class="arch" style="--c:#d9784a">🧒</span><span><h3>${T().kid}</h3><p>${T().kidD}</p><div class="bar"><i style="width:${Object.keys(P.kid).length/4*100}%"></i></div></span><span class="chev">›</span></button>
   </div>
-  <p class="note">${T().note}</p>`;
+  `;
   app.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>({esma:esmaLevels,quiz:quizCats,kid:kidHome})[b.dataset.go]());
   $("#lang").onclick=()=>{P.lang=EN()?"tr":"en";save();home()};
 }
